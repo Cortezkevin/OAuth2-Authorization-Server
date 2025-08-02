@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <title>Please Log In</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="w-full flex items-center justify-center">
+    <div class="mt-[60px] w-[350px] h-full flex flex-col gap-4 items-center justify-center">
+        <h1 class="text-2xl font-semibold">Please Log In</h1>
+        <div class="text-red-600" th:if="${param.error}">
+            Invalid username and password.</div>
+        <div class="text-green-500" th:if="${param.logout}">
+            You have been logged out.</div>
+        <form th:action="@{/login}" method="post" class="w-full flex flex-col gap-2 ">
+            <input class="transition-all duration-200 border border-slate-400 hover:border-slate-700 focus:border-sky-900 rounded-lg p-3 outline-none" type="text" name="username" placeholder="Username"/>
+            <input class="transition-all duration-200 border border-slate-400 hover:border-slate-700 focus:border-sky-900 rounded-lg p-3 outline-none" type="password" name="password" placeholder="Password"/>
+            <input class="transition-all duration-200 hover:bg-sky-700 cursor-pointer rounded-xl p-4 outline-none bg-sky-900 text-white" type="submit" value="Log in" />
+        </form>
+
+        <div class="w-full flex">
+            <a class="w-full flex gap-3 items-center bg-white border border-slate-200 p-4 rounded-lg" href="/oauth2/authorization/google" role="link" style="margin-top: 10px">
+                <img src="https://cdn.icon-icons.com/icons2/2108/PNG/512/google_icon_130924.png" width="30" style="margin-right: 5px;" alt="Sign in with Google">
+                Sign in with Google
+            </a>
+        </div>
+    </div>
+</body>
+</html>

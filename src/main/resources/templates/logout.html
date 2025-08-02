@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <title>Logout</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="w-full h-[100vh] flex items-center justify-center">
+<div class="-mt-[150px] w-[350px] h-full flex flex-col gap-4 items-center justify-center">
+    <h1 class="text-2xl font-semibold">Are you sure logout?</h1>
+    <form th:action="@{/logout}" method="post" class="flex gap-4 items-center">
+        <input type="submit" class="transition-all duration-200 cursor-pointer rounded-xl p-4 outline-none text-sky-700 border-2 border-sky-700 hover:border-sky-900" value="Yes"/>
+        <a href="http://localhost:5000/" class="transition-all duration-200 hover:bg-sky-700 cursor-pointer rounded-xl border-2 border-sky-700 p-4 outline-none bg-sky-700 text-white">No</a>
+    </form>
+</div>
+</body>
+</html>

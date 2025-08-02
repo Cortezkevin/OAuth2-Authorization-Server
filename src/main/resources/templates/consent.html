@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+          integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
+    <title>Consent Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        function cancelConsent() {
+            document.consent_form.reset();
+            document.consent_form.submit();
+        }
+    </script>
+</head>
+<body class="w-full h-[100vh] flex items-center justify-center py-6 px-8">
+    <form name="consent_form" method="post" action="/oauth2/authorize" class="w-full h-full bg-gray-200 rounded-md flex flex-col items-center justify-center gap-6 ">
+        <h1 class="text-[60px] font-semibold">Consent Form</h1>
+        <b class="text-xl" th:text="${principalName}"></b>
+        <div class="w-[400px] flex flex-col gap-4">
+            <h2 class="text-lg font-semibold">You are allowing <b class="text-sky-600" th:text="${clientName}"></b> to:</h2>
+            <div th:each="scope: ${scopes}" class="ml-4">
+                <input class="form-check-input"
+                       type="checkbox"
+                       name="scope"
+                       th:value="${scope.scope}"
+                       th:id="${scope.scope}"
+                       checked>
+                <label class="form-check-label font-weight-bold" th:for="${scope.scope}"
+                       th:text="${scope.scope}=='profile'?(${scope.description}+'('+${principalName}+')'):${scope.description}"></label>
+            </div>
+            <hr>
+        </div>
+        <div class="w-[400px] flex flex-col gap-6">
+            <input type="hidden" name="client_id" th:value="${clientId}">
+            <input type="hidden" name="state" th:value="${state}">
+            <h3 class="text-lg font-semibold">Make sure you trust <b th:text="${clientName}"></b></h3>
+            <p>You may be sharing sensitive info with this site or app.</p>
+            <div class="flex items-center justify-between">
+                <button class="transition-all duration-200 cursor-pointer rounded-xl p-3 outline-none text-sky-700 border-2 border-sky-700 hover:border-sky-900" type="button" id="cancel-consent" onclick="cancelConsent();">
+                    Cancel
+                </button>
+                <button class="transition-all duration-200 hover:bg-sky-700 cursor-pointer rounded-xl border-2 border-sky-700 p-3 outline-none bg-sky-700 text-white" type="submit" id="submit-consent">
+                    Allow
+                </button>
+            </div>
+        </div>
+    </form>
+</body>
+</html>
